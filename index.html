@@ -114,6 +114,7 @@ footer{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 32px;font-size:
 .ph{margin:0;position:relative;background:var(--surf)}
 .ph img{display:block;width:100%;height:auto;max-height:clamp(240px,46svh,460px);object-fit:contain}
 .ph figcaption{font-size:13px;color:var(--muted);padding:6px 16px}
+.ph figcaption:empty{display:none}
 .ph.none{height:180px;display:grid;place-items:center;align-content:center}
 .ph.none span{font-family:'Cormorant Garamond',serif;font-size:72px;font-weight:700;color:var(--goldi);line-height:1}
 .seg{position:absolute;top:12px;left:12px;display:flex;background:var(--bg);border-radius:99px;padding:3px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
@@ -184,7 +185,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   </section>
 </main>
 
-<footer>Prototyp. Die Texte sind Entwürfe nach dem Kirchenführer von 1985 und noch nicht geprüft. Fotos: Wikimedia Commons; Bruderschaftsaltar: Mathias Baumann; historische Aufnahme: Herkunft noch klären.</footer>
+<footer>Prototyp. Die Texte sind Entwürfe nach dem Kirchenführer von 1985 und noch nicht geprüft.</footer>
 
 <div class="mini" id="mini" hidden><div class="mi">
   <span class="num has" id="mNum"></span>
@@ -199,17 +200,17 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 <script>
 {
 const ST=[
-{id:'suedeingang',n:'1',t:'Vor dem Südeingang',sub:'Willkommen, die Kirche und ihre Baumeister',au:'audio/einfuehrung.mp3?v=2',x:288,y:560,tx:'Hier draußen beginnt der Rundgang. Geplant hat die Kirche Wolfgang Dientzenhofer, ein gebürtiger Auer, gebaut hat sie der Baumeister Abraham Millauer. Rundherum liegt der alte Friedhof mit seiner Mauer.'},
-{id:'kirchenraum',n:'2',t:'Der Kirchenraum',sub:'Proportionen und Seitenaltäre',au:'audio/kirchenraum.mp3',x:340,y:353,img:'img/raum.jpg',cr:'Foto: Wikimedia Commons',tx:'Ein Saalbau mit eingezogenem Chor: ein einziger weiter Raum ohne Seitenschiffe, an den sich der schmalere Chor anschließt.'},
-{id:'turm',n:'3',t:'Eingang und Turm',x:156,y:358,img:'img/s1.jpg',cr:'Blick vom Eingang zum Hochaltar. Foto: Wikimedia Commons',tx:'Der Turm ist älter als das Kirchenschiff. Er stammt vom spätgotischen Vorgängerbau, den Spitzhelm bekam er 1736. Der Rundbogen am Turmeingang deutet sogar auf eine noch ältere, romanische Kirche hin.'},
-{id:'fresken-schiff',n:'4',t:'Deckenfresken im Kirchenschiff',x:470,y:353,img:'img/s2.jpg',cr:'Foto: Wikimedia Commons',tx:'Die Deckenbilder von Guggenberger erzählen aus dem Leben des heiligen Martin, des Kirchenpatrons, und zeigen die acht Seligpreisungen.'},
-{id:'kreuz-anna',n:'5',t:'Gotisches Kreuz und Anna selbdritt',au:'audio/kreuz-anna.mp3',x:572,y:353,views:[{l:'Kreuz',img:'img/s3.jpg',cr:'Kreuz an der linken Wand. Foto: Wikimedia Commons'},{l:'Anna',img:'img/s8.jpg',cr:'Anna selbdritt an der rechten Wand. Foto: Wikimedia Commons'},{l:'Früher',img:'img/alt.jpg',cr:'Historische Aufnahme, links noch mit Kanzel'}],tx:'Beide Figuren sind älter als die heutige Kirche und stammen aus ihrer Vorgängerin. Links das spätgotische Kreuz, um 1500. An dieser Wand stand früher die Kanzel. Gegenüber die heilige Anna mit Maria und dem Jesuskind, „selbdritt“, also zu dritt.'},
-{id:'benefizium',n:'6',t:'Benefiziumsaltar',au:'audio/benefiziumsaltar.mp3',x:660,y:232,img:'img/s4.jpg',cr:'Linker Seitenaltar. Foto: Wikimedia Commons',tx:'Oben im Medaillon die „Mutter der schönen Liebe“ nach dem Wessobrunner Gnadenbild, darunter Benedikt und Scholastika. Zu diesem Marienaltar gehörte das alte Frühmess-Benefizium, daher der Name.'},
-{id:'fresken-chor',n:'7',t:'Deckenfresken im Chorraum',x:775,y:352,img:'img/s5.jpg',cr:'Foto: Wikimedia Commons',tx:'Über dem Chor zeigen die Deckenbilder Apostel, Nothelfer und die vier Evangelisten.'},
-{id:'hochaltar',n:'8',t:'Hochaltar',au:'audio/hochaltar.mp3',x:872,y:352,img:'img/s6.jpg',cr:'Foto: Wikimedia Commons',tx:'Text folgt.'},
-{id:'bruderschaft',n:'9',t:'Bruderschaftsaltar',x:660,y:470,img:'img/s7.jpg',cr:'Rechter Seitenaltar. Foto: Mathias Baumann',tx:'Die Kartusche nennt Maria „Consolatrix omnium“, Trösterin aller. Hier hat die Bruderschaft Maria Trost ihren Altar, die Pfarrer Neff 1706 gegründet hat. Das Altarblatt malte 1723 Johann Vicelli aus Aibling in seinem Auftrag.'},
-{id:'empore',n:'10',t:'Empore und Orgel',x:262,y:470,tx:'Text und Foto folgen.'},
-{id:'grab',n:'',t:'Heiliges Grab',sub:'Karfreitag bis Ostern',x:690,y:352,img:'img/alt.jpg',cr:'Historische Aufnahme',tx:'In der Karwoche wird vor dem Chorbogen das Heilige Grab aufgebaut. Die alte Aufnahme zeigt, wo es seinen Platz hat.'}];
+{id:'suedeingang',n:'1',t:'Vor dem Südeingang',sub:'Willkommen, die Kirche und ihre Baumeister',au:'audio/einfuehrung.mp3?v=2',x:288,y:560,views:[{l:'Kirche',img:'img/aussen.jpg',cr:'Südseite mit Friedhof'},{l:'Im Ort',img:'img/ort.jpg',cr:'Au mit St. Martin'}],tx:'Hier draußen beginnt der Rundgang. Geplant hat die Kirche Wolfgang Dientzenhofer, ein gebürtiger Auer, gebaut hat sie der Baumeister Abraham Millauer. Rundherum liegt der alte Friedhof mit seiner Mauer.'},
+{id:'kirchenraum',n:'2',t:'Der Kirchenraum',sub:'Proportionen und Seitenaltäre',au:'audio/kirchenraum.mp3',x:340,y:353,views:[{l:'Heute',img:'img/schiff.jpg',cr:'Blick zum Hochaltar'},{l:'Vorher',img:'img/schiff-2016.jpg',cr:'Vor der Renovierung, März 2016'}],tx:'Ein Saalbau mit eingezogenem Chor: ein einziger weiter Raum ohne Seitenschiffe, an den sich der schmalere Chor anschließt.'},
+{id:'turm',n:'3',t:'Eingang und Turm',x:156,y:358,views:[{l:'Turm',img:'img/turm.jpg',cr:''},{l:'Von innen',img:'img/westwand.jpg',cr:'Unter der Empore die Tür in den Turm'}],tx:'Der Turm ist älter als das Kirchenschiff. Er stammt vom spätgotischen Vorgängerbau, den Spitzhelm bekam er 1736. Der Rundbogen am Turmeingang deutet sogar auf eine noch ältere, romanische Kirche hin.'},
+{id:'fresken-schiff',n:'4',t:'Deckenfresken im Kirchenschiff',x:470,y:353,views:[{l:'Heute',img:'img/decke-schiff.jpg',cr:''},{l:'Vorher',img:'img/decke-schiff-2016.jpg',cr:'Vor der Renovierung, März 2016'}],tx:'Die Deckenbilder von Guggenberger erzählen aus dem Leben des heiligen Martin, des Kirchenpatrons, und zeigen die acht Seligpreisungen.'},
+{id:'kreuz-anna',n:'5',t:'Gotisches Kreuz und Anna selbdritt',au:'audio/kreuz-anna.mp3',x:572,y:353,views:[{l:'Kreuz',img:'img/kreuz.jpg',cr:'Kreuz an der linken Wand'},{l:'Anna',img:'img/anna.jpg',cr:'Anna selbdritt an der rechten Wand'},{l:'Früher',img:'img/alt.jpg',cr:'Historische Aufnahme, links noch mit Kanzel'}],tx:'Beide Figuren sind älter als die heutige Kirche und stammen aus ihrer Vorgängerin. Links das spätgotische Kreuz, um 1500. An dieser Wand stand früher die Kanzel. Gegenüber die heilige Anna mit Maria und dem Jesuskind, „selbdritt“, also zu dritt.'},
+{id:'benefizium',n:'6',t:'Benefiziumsaltar',au:'audio/benefiziumsaltar.mp3',x:660,y:232,views:[{l:'Altar',img:'img/benefizium.jpg',cr:'Linker Seitenaltar'},{l:'Altarbild',img:'img/benefizium-bild.jpg',cr:'Oben die Mutter der schönen Liebe, darunter Benedikt und Scholastika'},{l:'Vorher',img:'img/benefizium-2016.jpg',cr:'Vor der Renovierung, März 2016'}],tx:'Oben im Medaillon die „Mutter der schönen Liebe“ nach dem Wessobrunner Gnadenbild, darunter Benedikt und Scholastika. Zu diesem Marienaltar gehörte das alte Frühmess-Benefizium, daher der Name.'},
+{id:'fresken-chor',n:'7',t:'Deckenfresken im Chorraum',x:775,y:352,views:[{l:'Heute',img:'img/decke-chor.jpg',cr:''},{l:'Detail',img:'img/decke-chor-detail.jpg',cr:''},{l:'Vorher',img:'img/decke-chor-2016.jpg',cr:'Vor der Renovierung, März 2016'}],tx:'Über dem Chor zeigen die Deckenbilder Apostel, Nothelfer und die vier Evangelisten.'},
+{id:'hochaltar',n:'8',t:'Hochaltar',au:'audio/hochaltar.mp3',x:872,y:352,views:[{l:'Altar',img:'img/hochaltar.jpg',cr:''},{l:'Engel',img:'img/engel.jpg',cr:'Leuchterengel am Tabernakel'},{l:'Chorraum',img:'img/chorraum.jpg',cr:'Mit Volksaltar und Ambo'},{l:'Vorher',img:'img/hochaltar-2016.jpg',cr:'Vor der Renovierung, März 2016'}],tx:'Text folgt.'},
+{id:'bruderschaft',n:'9',t:'Bruderschaftsaltar',x:660,y:470,views:[{l:'Altarbild',img:'img/bruderschaft.jpg',cr:'Rechter Seitenaltar, oben die Kartusche „Consolatrix omnium“'},{l:'Vorher',img:'img/bruderschaft-2016.jpg',cr:'Der ganze Altar. Vor der Renovierung, März 2016'}],tx:'Die Kartusche nennt Maria „Consolatrix omnium“, Trösterin aller. Hier hat die Bruderschaft Maria Trost ihren Altar, die Pfarrer Neff 1706 gegründet hat. Das Altarblatt malte 1723 Johann Vicelli aus Aibling in seinem Auftrag.'},
+{id:'empore',n:'10',t:'Empore und Orgel',x:262,y:470,views:[{l:'Empore',img:'img/empore.jpg',cr:''},{l:'Deckenbild',img:'img/empore-decke.jpg',cr:'Deckenbild über der Orgel'},{l:'Vorher',img:'img/empore-2016.jpg',cr:'Vor der Renovierung, März 2016'}],tx:'Text folgt.'},
+{id:'grab',n:'',t:'Heiliges Grab',sub:'Karfreitag bis Ostern',x:690,y:352,views:[{l:'Heute',img:'img/grab.jpg',cr:'Christus im Grab'},{l:'Früher',img:'img/alt.jpg',cr:'Historische Aufnahme'}],tx:'In der Karwoche wird vor dem Chorbogen das Heilige Grab aufgebaut. Die alte Aufnahme zeigt, wo es seinen Platz hat.'}];
 ST.forEach(s=>{if(s.views){s.img=s.views[0].img;s.cr=s.views[0].cr}});
 const OLD={'1':'turm','2':'fresken-schiff','3':'kreuz-anna','4':'benefizium','5':'fresken-chor','6':'hochaltar','7':'bruderschaft','8':'kreuz-anna','9':'empore','raum':'kirchenraum','einfuehrung':'kirchenraum'};
 const $=s=>document.querySelector(s);
@@ -273,10 +274,11 @@ function syncPlayer(){
 function renderSheet(){
   const s=byId(openId);if(!s)return;const i=ST.indexOf(s),pv=ST[i-1],nx=ST[i+1],a=A[s.id];
   const nm=x=>esc(x.n?x.n+' '+x.t:x.t);
-  const ph=s.img?`<figure class="ph"><img id="shImg" src="${s.img}" alt="${esc(s.t)}">${s.views?`<div class="seg" role="group" aria-label="Ansicht">${s.views.map((v,i)=>`<button class="${i?'':'on'}" data-v="${i}">${esc(v.l)}</button>`).join('')}</div>`:''}<figcaption id="shCap">${esc(s.cr)}</figcaption></figure>`:`<figure class="ph none"><span>${s.n}</span><figcaption>Foto folgt</figcaption></figure>`;
+  const ph=s.img?`<figure class="ph"><img id="shImg" src="${s.img}" alt="${esc(s.t+(s.views?': '+s.views[0].l:''))}" decoding="async">${s.views?`<div class="seg" role="group" aria-label="Ansicht">${s.views.map((v,i)=>`<button class="${i?'':'on'}" data-v="${i}">${esc(v.l)}</button>`).join('')}</div>`:''}<figcaption id="shCap">${esc(s.cr)}</figcaption></figure>`:`<figure class="ph none"><span>${s.n}</span><figcaption>Foto folgt</figcaption></figure>`;
   const pl=a?`<div class="pl"><button class="big" id="pPlay">${icon('play')}</button><div class="pm"><input type="range" id="pSeek" min="0" max="1000" value="0" aria-label="Position im Audio"><div class="pt"><span id="pCur">0:00</span><span id="pDur">${fmt(a.dur)}</span></div></div></div><div class="pr"><button class="sm" id="pBack">−15 s</button><button class="sm" id="pFwd">+15 s</button><span class="fn">${esc(a.name)}</span><label class="sm">Tauschen<input type="file" class="vh" accept="audio/*,.mp3,.m4a" data-one="${s.id}"></label>${a.own?`<button class="sm" id="pDel">${s.au?'Zurücksetzen':'Entfernen'}</button>`:''}</div>`
     :`<label class="drop">Audio für ${s.n?'Station '+s.n:'„'+esc(s.t)+'“'} wählen<small>MP3 oder M4A von diesem Gerät</small><input type="file" class="vh" accept="audio/*,.mp3,.m4a" data-one="${s.id}"></label>`;
   sheet.innerHTML=`<div class="shtop"><button class="ib" id="shClose" aria-label="Schließen">${icon('x')}</button><span>${s.n?'Station '+s.n+' von '+N:esc(s.sub)}</span></div>${ph}<div class="shb"><h2 id="shTitle"><span class="num${a?' has':''}${s.id==='grab'?' gr':''}">${s.n||glyph(s)}</span>${esc(s.t)}</h2>${pl}<p class="dr">Entwurfstext</p><p class="tx">${esc(s.tx)}</p><nav class="pn">${pv?`<button data-open="${pv.id}">← ${nm(pv)}</button>`:'<span></span>'}${nx?`<button data-open="${nx.id}">${nm(nx)} →</button>`:''}</nav></div>`;
+  if(s.views)s.views.slice(1).forEach(v=>{const i=new Image();i.src=v.img});
   syncPlayer();
 }
 function renderAll(){renderPlan();renderList();renderMini();syncPlayer()}
@@ -340,7 +342,7 @@ document.addEventListener('click',e=>{
   if(t.matches('.mk'))return openSt(t.dataset.id);
   if(t.dataset.open)return openSt(t.dataset.open);
   if(t.dataset.play)return toggle(t.dataset.play);
-  if('v' in t.dataset){const v=byId(openId).views[+t.dataset.v];$('#shImg').src=v.img;$('#shCap').textContent=v.cr;t.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t));return}
+  if('v' in t.dataset){const v=byId(openId).views[+t.dataset.v];const im=$('#shImg');im.src=v.img;im.alt=byId(openId).t+': '+v.l;$('#shCap').textContent=v.cr;t.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t));return}
   switch(t.id){
     case 'tourBtn':{const f=withAudio()[0];if(f){play(f.id);openSt(f.id)}break}
     case 'shClose':closeSt();break;
