@@ -45,6 +45,7 @@ h1,h2,.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;lett
 .wall{fill:none;stroke:var(--wall);stroke-width:5;stroke-linejoin:round;stroke-linecap:square}
 .pew{stroke:var(--rose);stroke-width:2.2;opacity:.45}
 .emp,.fresco{fill:none;stroke:var(--goldi);stroke-width:1.3;stroke-dasharray:4 4;opacity:.75}
+.door{stroke:var(--floor);stroke-width:7}
 .step{stroke:var(--wall);stroke-width:1.4;opacity:.6}
 .alt{fill:var(--gold);stroke:var(--wall);stroke-width:1}
 .sym{stroke:var(--wall);stroke-width:2.4;fill:none;stroke-linecap:round}
@@ -162,7 +163,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 
 <main class="wrap">
   <section class="planbox" aria-label="Grundriss">
-    <svg id="plan" viewBox="0 0 341 584" role="group" aria-label="Grundriss mit Stationen, Altar oben"></svg>
+    <svg id="plan" viewBox="0 0 361 584" role="group" aria-label="Grundriss mit Stationen, Altar oben"></svg>
     <div class="legend"><span><i></i>mit Audio</span><span><i class="o"></i>noch ohne</span><span>gestrichelt: Decke und Empore</span></div>
   </section>
 
@@ -176,7 +177,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     <ol class="list" id="list" style="margin-top:16px"></ol>
     <div class="load">
       <h2>Audios hinzufügen</h2>
-      <p>Die eingebauten Aufnahmen hört jeder, der den Link hat. Weitere Aufnahmen kannst du zum Probehören selbst laden, auch mehrere auf einmal. Steckt im Dateinamen ein Stichwort wie „Einführung“, „Anna“ oder „Benefizium“ oder fängt er mit der Stationsnummer an („5 Seitenaltar.mp3“), ordnet sich die Datei von selbst zu; sonst wählst du die Station aus. Selbst geladene Dateien bleiben nur in diesem Browser auf diesem Gerät.</p>
+      <p>Die eingebauten Aufnahmen hört jeder, der den Link hat. Weitere Aufnahmen kannst du zum Probehören selbst laden, auch mehrere auf einmal. Steckt im Dateinamen ein Stichwort wie „Einführung“, „Anna“ oder „Benefizium“ oder fängt er mit der Stationsnummer an („6 Seitenaltar.mp3“), ordnet sich die Datei von selbst zu; sonst wählst du die Station aus. Selbst geladene Dateien bleiben nur in diesem Browser auf diesem Gerät.</p>
       <p class="warn" id="noDb" hidden>Dieser Browser speichert die Dateien nicht. Nach dem Neuladen musst du sie neu wählen.</p>
       <label class="btn-sec" for="files">Audiodateien wählen</label>
     </div>
@@ -198,15 +199,16 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 <script>
 {
 const ST=[
-{id:'einfuehrung',n:'1',t:'Einführung',sub:'Kirchenraum, Proportionen und Seitenaltäre',au:'audio/einfuehrung.mp3',x:340,y:353,img:'img/raum.jpg',cr:'Foto: Wikimedia Commons',tx:'Ein Saalbau mit eingezogenem Chor: ein einziger weiter Raum ohne Seitenschiffe, an den sich der schmalere Chor anschließt. Geplant hat ihn Wolfgang Dientzenhofer, gebaut der Baumeister Abraham Millauer.'},
-{id:'turm',n:'2',t:'Eingang und Turm',x:156,y:358,img:'img/s1.jpg',cr:'Blick vom Eingang zum Hochaltar. Foto: Wikimedia Commons',tx:'Der Turm ist älter als das Kirchenschiff. Er stammt vom spätgotischen Vorgängerbau, den Spitzhelm bekam er 1736. Der Rundbogen am Turmeingang deutet sogar auf eine noch ältere, romanische Kirche hin.'},
-{id:'fresken-schiff',n:'3',t:'Deckenfresken im Kirchenschiff',x:470,y:353,img:'img/s2.jpg',cr:'Foto: Wikimedia Commons',tx:'Die Deckenbilder von Guggenberger erzählen aus dem Leben des heiligen Martin, des Kirchenpatrons, und zeigen die acht Seligpreisungen.'},
-{id:'kreuz-anna',n:'4',t:'Gotisches Kreuz und Anna selbdritt',au:'audio/kreuz-anna.mp3',x:572,y:353,views:[{l:'Kreuz',img:'img/s3.jpg',cr:'Kreuz an der linken Wand. Foto: Wikimedia Commons'},{l:'Anna',img:'img/s8.jpg',cr:'Anna selbdritt an der rechten Wand. Foto: Wikimedia Commons'},{l:'Früher',img:'img/alt.jpg',cr:'Historische Aufnahme, links noch mit Kanzel'}],tx:'Beide Figuren sind älter als die heutige Kirche und stammen aus ihrer Vorgängerin. Links das spätgotische Kreuz, um 1500. An dieser Wand stand früher die Kanzel. Gegenüber die heilige Anna mit Maria und dem Jesuskind, „selbdritt“, also zu dritt.'},
-{id:'benefizium',n:'5',t:'Benefiziumsaltar',au:'audio/benefiziumsaltar.mp3',x:660,y:232,img:'img/s4.jpg',cr:'Linker Seitenaltar. Foto: Wikimedia Commons',tx:'Oben im Medaillon die „Mutter der schönen Liebe“ nach dem Wessobrunner Gnadenbild, darunter Benedikt und Scholastika. Zu diesem Marienaltar gehörte das alte Frühmess-Benefizium, daher der Name.'},
-{id:'fresken-chor',n:'6',t:'Deckenfresken im Chorraum',x:775,y:352,img:'img/s5.jpg',cr:'Foto: Wikimedia Commons',tx:'Über dem Chor zeigen die Deckenbilder Apostel, Nothelfer und die vier Evangelisten.'},
-{id:'hochaltar',n:'7',t:'Hochaltar',au:'audio/hochaltar.mp3',x:872,y:352,img:'img/s6.jpg',cr:'Foto: Wikimedia Commons',tx:'Text folgt.'},
-{id:'bruderschaft',n:'8',t:'Bruderschaftsaltar',x:660,y:470,img:'img/s7.jpg',cr:'Rechter Seitenaltar. Foto: Mathias Baumann',tx:'Die Kartusche nennt Maria „Consolatrix omnium“, Trösterin aller. Hier hat die Bruderschaft Maria Trost ihren Altar, die Pfarrer Neff 1706 gegründet hat. Das Altarblatt malte 1723 Johann Vicelli aus Aibling in seinem Auftrag.'},
-{id:'empore',n:'9',t:'Empore und Orgel',x:262,y:470,tx:'Text und Foto folgen.'},
+{id:'suedeingang',n:'1',t:'Vor dem Südeingang',sub:'Die Kirche und ihre Baumeister',au:'audio/suedeingang.mp3',x:288,y:560,tx:'Hier draußen beginnt der Rundgang. Geplant hat die Kirche Wolfgang Dientzenhofer, ein gebürtiger Auer, gebaut hat sie der Baumeister Abraham Millauer. Rundherum liegt der alte Friedhof mit seiner Mauer.'},
+{id:'einfuehrung',n:'2',t:'Einführung',sub:'Kirchenraum, Proportionen und Seitenaltäre',au:'audio/einfuehrung.mp3',x:340,y:353,img:'img/raum.jpg',cr:'Foto: Wikimedia Commons',tx:'Ein Saalbau mit eingezogenem Chor: ein einziger weiter Raum ohne Seitenschiffe, an den sich der schmalere Chor anschließt.'},
+{id:'turm',n:'3',t:'Eingang und Turm',x:156,y:358,img:'img/s1.jpg',cr:'Blick vom Eingang zum Hochaltar. Foto: Wikimedia Commons',tx:'Der Turm ist älter als das Kirchenschiff. Er stammt vom spätgotischen Vorgängerbau, den Spitzhelm bekam er 1736. Der Rundbogen am Turmeingang deutet sogar auf eine noch ältere, romanische Kirche hin.'},
+{id:'fresken-schiff',n:'4',t:'Deckenfresken im Kirchenschiff',x:470,y:353,img:'img/s2.jpg',cr:'Foto: Wikimedia Commons',tx:'Die Deckenbilder von Guggenberger erzählen aus dem Leben des heiligen Martin, des Kirchenpatrons, und zeigen die acht Seligpreisungen.'},
+{id:'kreuz-anna',n:'5',t:'Gotisches Kreuz und Anna selbdritt',au:'audio/kreuz-anna.mp3',x:572,y:353,views:[{l:'Kreuz',img:'img/s3.jpg',cr:'Kreuz an der linken Wand. Foto: Wikimedia Commons'},{l:'Anna',img:'img/s8.jpg',cr:'Anna selbdritt an der rechten Wand. Foto: Wikimedia Commons'},{l:'Früher',img:'img/alt.jpg',cr:'Historische Aufnahme, links noch mit Kanzel'}],tx:'Beide Figuren sind älter als die heutige Kirche und stammen aus ihrer Vorgängerin. Links das spätgotische Kreuz, um 1500. An dieser Wand stand früher die Kanzel. Gegenüber die heilige Anna mit Maria und dem Jesuskind, „selbdritt“, also zu dritt.'},
+{id:'benefizium',n:'6',t:'Benefiziumsaltar',au:'audio/benefiziumsaltar.mp3',x:660,y:232,img:'img/s4.jpg',cr:'Linker Seitenaltar. Foto: Wikimedia Commons',tx:'Oben im Medaillon die „Mutter der schönen Liebe“ nach dem Wessobrunner Gnadenbild, darunter Benedikt und Scholastika. Zu diesem Marienaltar gehörte das alte Frühmess-Benefizium, daher der Name.'},
+{id:'fresken-chor',n:'7',t:'Deckenfresken im Chorraum',x:775,y:352,img:'img/s5.jpg',cr:'Foto: Wikimedia Commons',tx:'Über dem Chor zeigen die Deckenbilder Apostel, Nothelfer und die vier Evangelisten.'},
+{id:'hochaltar',n:'8',t:'Hochaltar',au:'audio/hochaltar.mp3',x:872,y:352,img:'img/s6.jpg',cr:'Foto: Wikimedia Commons',tx:'Text folgt.'},
+{id:'bruderschaft',n:'9',t:'Bruderschaftsaltar',x:660,y:470,img:'img/s7.jpg',cr:'Rechter Seitenaltar. Foto: Mathias Baumann',tx:'Die Kartusche nennt Maria „Consolatrix omnium“, Trösterin aller. Hier hat die Bruderschaft Maria Trost ihren Altar, die Pfarrer Neff 1706 gegründet hat. Das Altarblatt malte 1723 Johann Vicelli aus Aibling in seinem Auftrag.'},
+{id:'empore',n:'10',t:'Empore und Orgel',x:262,y:470,tx:'Text und Foto folgen.'},
 {id:'grab',n:'',t:'Heiliges Grab',sub:'Karfreitag bis Ostern',x:690,y:352,img:'img/alt.jpg',cr:'Historische Aufnahme',tx:'In der Karwoche wird vor dem Chorbogen das Heilige Grab aufgebaut. Die alte Aufnahme zeigt, wo es seinen Platz hat.'}];
 ST.forEach(s=>{if(s.views){s.img=s.views[0].img;s.cr=s.views[0].cr}});
 const OLD={'1':'turm','2':'fresken-schiff','3':'kreuz-anna','4':'benefizium','5':'fresken-chor','6':'hochaltar','7':'bruderschaft','8':'kreuz-anna','9':'empore','raum':'einfuehrung'};
@@ -223,7 +225,7 @@ const glyph=s=>`<svg viewBox="-7 -7 14 14"><path d="${GL[s.id]}"/></svg>`;
 const icon=n=>`<svg class="ic"><use href="#i-${n}"/></svg>`;
 const playing=id=>cur===id&&!au.paused;
 
-const K=.62,OX=44,OY=34;
+const K=.62,OX=54,OY=34;
 const T=(x,y)=>[(y-111)*K+OX,(937-x)*K+OY];
 const pt=(x,y)=>T(x,y).map(v=>v.toFixed(1)).join(' ');
 const poly=a=>'M'+a.map(p=>pt(p[0],p[1])).join('L')+'Z';
@@ -238,7 +240,7 @@ function drawPlan(){
   h+=`<ellipse cx="${ex}" cy="${ey}" rx="${118*K}" ry="${128*K}" class="fresco"/><ellipse cx="${cx}" cy="${cy}" rx="${84*K}" ry="${52*K}" class="fresco"/>`;
   h+=seg([716,262],[716,442],'step');
   h+=`<path d="${box(688,198,700,252)}" class="alt"/><path d="${box(688,454,700,508)}" class="alt"/><path d="${box(903,320,924,386)}" class="alt"/>`;
-  h+=`<path d="${poly(out)}" class="wall"/>`+seg([648,187],[702,187],'wall')+seg([702,187],[702,262],'wall')+seg([702,442],[702,519],'wall')+seg([702,237],[817,237],'wall')+seg([205,292],[205,330],'wall')+seg([205,394],[205,424],'wall');
+  h+=`<path d="${poly(out)}" class="wall"/>`+seg([648,187],[702,187],'wall')+seg([702,187],[702,262],'wall')+seg([702,442],[702,519],'wall')+seg([702,237],[817,237],'wall')+seg([205,292],[205,330],'wall')+seg([205,394],[205,424],'wall')+seg([270,519],[306,519],'door');
   const [kx,ky]=T(572,195),[ax,ay]=T(572,511),[sx,sy]=T(735,174),[gx,gy]=T(300,262);
   h+=`<path d="M${kx} ${ky-7}v14M${kx-4.5} ${ky-3}h9" class="sym"/><circle cx="${ax}" cy="${ay}" r="3.5" class="symd"/>`;
   h+=`<text x="${sx}" y="${sy}" class="lbl">Sakristei</text><text x="${gx}" y="${gy}" class="lbl">Empore</text>`;
@@ -304,7 +306,7 @@ au.addEventListener('ended',()=>{
   renderAll();
 });
 
-const KW=[[/kirchenraum|proportion|einf|allgemein/,'einfuehrung'],[/kruzifix|kreuz|anna|selb/,'kreuz-anna'],[/benefiz/,'benefizium'],[/bruderschaft|trost/,'bruderschaft'],[/hochaltar/,'hochaltar'],[/orgel|empore/,'empore'],[/grab/,'grab'],[/(fresk|decke).*chor|chor.*(fresk|decke)/,'fresken-chor'],[/fresk|decke/,'fresken-schiff'],[/turm|eingang/,'turm']];
+const KW=[[/süd|sued|außen|aussen|friedhof/,'suedeingang'],[/kirchenraum|proportion|einf|allgemein/,'einfuehrung'],[/kruzifix|kreuz|anna|selb/,'kreuz-anna'],[/benefiz/,'benefizium'],[/bruderschaft|trost/,'bruderschaft'],[/hochaltar/,'hochaltar'],[/orgel|empore/,'empore'],[/grab/,'grab'],[/(fresk|decke).*chor|chor.*(fresk|decke)/,'fresken-chor'],[/fresk|decke/,'fresken-schiff'],[/turm|eingang/,'turm']];
 const WEAK=[[/chor/,'fresken-chor'],[/raum/,'einfuehrung'],[/links/,'benefizium'],[/rechts/,'bruderschaft']];
 function guess(name){const s=name.toLowerCase();const k=KW.find(([r])=>r.test(s));if(k)return k[1];const m=s.match(/^\D{0,12}?(\d{1,2})(?!\d)/);const st=m&&ST.find(x=>x.n===String(+m[1]));if(st)return st.id;const w=WEAK.find(([r])=>r.test(s));return w?w[1]:''}
 function showAssign(files){
