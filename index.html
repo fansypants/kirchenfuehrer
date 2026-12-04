@@ -157,7 +157,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .sheet{inset:0 0 0 auto;width:min(540px,46vw);border-left:1px solid var(--line);box-shadow:-8px 0 30px rgba(0,0,0,.12);transform:translateX(100%)}
 }
 @media(prefers-reduced-motion:reduce){.sheet,.sheet.open,.go{transition:none}.mk.play .ring{animation:none}}
-</style>
+.dk{--cm:#e0644a;--cs:#e8b931;--ce:#5b9bd5;--ch:#f3efe6;position:relative;margin:0 auto;width:min(100%,41svh,430px);aspect-ratio:2/3;overflow:hidden;background:#2a2622} .dk .dkr{position:absolute;inset:0;transition:transform 1s cubic-bezier(.6,.05,.25,1)} .dk.flip .dkr{transform:rotate(180deg)} .ph .dk img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:fill} .dk svg{position:absolute;inset:0;width:100%;height:100%} #dkDim{opacity:0;transition:opacity .6s} .dk.lit #dkDim{opacity:.66} #dkHoles path,.dkg,.dkx{opacity:0;transition:opacity .6s} .dkg path{fill:none} #dkHits path{fill:transparent;cursor:pointer} .dko{position:absolute;left:8px;top:8px;font-size:12px;font-weight:600;color:#fff;background:rgba(10,15,21,.6);padding:2px 9px;border-radius:99px;pointer-events:none} .dkx{position:absolute;top:0;pointer-events:none;font-size:12px;font-weight:600;color:#14110d} .dkx.l{left:3%} .dkx.r{right:3%} .dkx i{display:block;width:0;height:0;border:6px solid transparent;border-bottom-color:var(--ce);margin:0 14px} .dkx.r i{margin-left:auto} .dkx span{display:block;background:var(--ce);padding:2px 8px;border-radius:9px;white-space:nowrap;transition:transform 1s} .dk.flip .dkx span{transform:rotate(180deg)} .dkc{--cm:#e0644a;--cs:#e8b931;--ce:#5b9bd5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 12px 0} .dkc::-webkit-scrollbar{display:none} .dkc button{flex:none;border:1.5px solid var(--line);background:var(--bg);border-radius:99px;min-height:40px;padding:0 13px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:7px} .dkc button i{width:10px;height:10px;border-radius:50%;background:var(--c)} .dkc button[aria-pressed=true]{border-color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c)} .dkoff #dkDim,.dkoff .dkg,.dkoff .dkx,.dkoff .dko,.dkoff .dkc,.dkoff #dkHits{display:none} @media(prefers-reduced-motion:reduce){.dk .dkr,#dkDim,#dkHoles path,.dkg,.dkx,.dkx span{transition:none}} </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -285,18 +285,59 @@ function syncPlayer(){
   const d=on&&au.duration?au.duration:dur(openId),t=on?au.currentTime:0,r=$('#pSeek');
   if(!r.matches(':active')){r.value=d?Math.round(t/d*1000):0}r.style.setProperty('--p',(r.value/10)+'%');
   $('#pCur').textContent=fmt(t);$('#pDur').textContent=fmt(d);
-  syncCap();
+  syncCap();syncDeck();
   const s=byId(openId);if(s.ch){const i=on?chIdx(s,t):-1;document.querySelectorAll('.ch').forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)})}
 }
+
+/* Deckenfresko Station 8: Licht folgt Helmuts Erzählung. Formen im Raster 1000×1500 = img/decke-schiff.jpg.
+   q = Vierpass, c = Kreis, e = Ellipse, o = außerhalb des Fotos. Zeitliste: ab Sekunde … hell, dahinter halbhell. */
+const DK={id:'fresken-schiff',turn:612.16,
+ gn:{m:'Leben des heiligen Martin',s:'Seligpreisungen',e:'Evangelisten und Kirchenlehrer',h:'Gaben des Heiligen Geistes'},
+ items:[['m1','m','Totenerweckung',['q',492,757,114]],['m2','m','Messe des heiligen Martin',['c',487,427,114]],['m3','m','Tod des heiligen Martin',['q',484,98,114]],['h','h','Die sieben Gaben des Heiligen Geistes',['c',494,1093,110]],
+  ['s1','s','Selig, die Verfolgung leiden',['e',296,1116,56,78]],['s2','s','Selig, die arm sind im Geiste',['e',692,1106,56,76]],['s3','s','Selig, die Frieden stiften',['e',297,765,56,76]],['s4','s','Selig, die reinen Herzens sind',['e',686,760,56,76]],
+  ['s5','s','Seligpreisung',['e',284,410,58,88]],['s6','s','Seligpreisung',['e',685,407,58,88]],['s7','s','Putto mit Füllhorn',['e',681,58,56,72]],['s8','s','Selig die Barmherzigen',['e',285,58,56,72]],
+  ['e1','e','Markus mit dem Löwen',['e',127,1183,42,38]],['e2','e','Johannes mit dem Adler',['e',862,1145,42,39]],['e3','e','Lukas mit dem Stier',['e',117,772,42,35]],['e4','e','Matthäus mit dem Engel',['e',860,762,42,36]],
+  ['k1','e','Hieronymus',['e',855,355,43,37]],['k2','e','Ambrosius, über der Empore',['o','l']],['k3','e','Augustinus, über der Empore',['o','r']],['k4','e','Gregor der Große',['e',105,358,44,37]]],
+ cues:[[0,''],[11.46,'h'],[130.15,'s1 s2'],[143.3,'s1','s2'],[245.25,'s2','s1'],[276.64,''],[288.77,'e1 e2'],[297.99,'e1','e2'],[306.82,'e2','e1'],[312.32,'e1 e2'],[330.75,''],[367.75,'h'],[386.79,''],[416.64,'m1'],[462.72,'s3 s4'],[470.53,'s3','s4'],[480.19,'s4','s3'],[495.43,''],[542.4,'e3 e4','e1 e2'],[549.31,'e3','e1 e2 e4'],[561.63,'e2','e1 e3 e4'],[565.57,'e1 e2 e3 e4'],[577.6,'m1'],[612.16,''],[620.64,'m2'],[652.19,'s5 s6'],[683.68,'s1 s2 s3 s4 s5 s6 s7 s8'],[726.56,'k1 k2 k3 k4'],[743.84,'k1','k2 k3 k4'],[748.77,'k2','k1 k3 k4'],[779.05,'k3','k1 k2 k4'],[805.45,'k4','k1 k2 k3'],[826.72,'k1 k2 k3 k4'],[837.51,'m3'],[879.01,''],[882.88,'s7 s8'],[888.93,'s7','s8'],[903.97,'s8','s7'],[932.77,'']]};
+DK.by={};DK.items=DK.items.map(([id,g,n,sh])=>DK.by[id]={id,g,n,sh});
+{const quat=(cx,cy,R)=>{const d=.42*R,r=.58*R,t=(Math.SQRT2*d+Math.sqrt(4*r*r-2*d*d))/2,k=t/Math.SQRT2,L=k>d?1:0,P=(x,y)=>(cx+x).toFixed(1)+' '+(cy+y).toFixed(1),a=`A${r.toFixed(1)} ${r.toFixed(1)} 0 ${L} 1 `;return `M${P(-k,-k)}${a}${P(k,-k)}${a}${P(k,k)}${a}${P(-k,k)}${a}${P(-k,-k)}Z`};
+ const pa=(sh,p)=>{const [t,x,y,a,b]=sh;if(t==='q')return quat(x,y,a+p);const rx=a+p,ry=(t==='c'?a:b)+p;return `M${x-rx} ${y}a${rx} ${ry} 0 1 0 ${2*rx} 0a${rx} ${ry} 0 1 0 ${-2*rx} 0Z`};
+ const In=DK.items.filter(i=>i.sh[0]!=='o'),col=g=>`var(--c${g})`;
+ DK.svg=`<svg viewBox="0 0 1000 1500" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="dkBlur" filterUnits="userSpaceOnUse" x="-100" y="-100" width="1200" height="1700"><feGaussianBlur stdDeviation="9"/></filter><mask id="dkMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1500"><rect width="1000" height="1500" fill="#fff"/><g id="dkHoles" filter="url(#dkBlur)">${In.map(i=>`<path id="dkh-${i.id}" d="${pa(i.sh,12)}" fill="#000"/>`).join('')}</g></mask></defs><rect id="dkDim" width="1000" height="1500" fill="#0a0f15" mask="url(#dkMask)"/>${In.map(i=>`<g class="dkg" id="dk-${i.id}"><path d="${pa(i.sh,3)}" stroke="rgba(8,12,18,.55)" stroke-width="6" vector-effect="non-scaling-stroke"/><path d="${pa(i.sh,3)}" style="stroke:${col(i.g)}" stroke-width="2.5" vector-effect="non-scaling-stroke"/></g>`).join('')}<g id="dkHits">${In.map(i=>`<path data-dk="${i.id}" d="${pa(i.sh,6)}"/>`).join('')}</g></svg>`;
+ DK.marks=DK.items.filter(i=>i.sh[0]==='o').map(i=>`<div class="dkx ${i.sh[1]}" id="dk-${i.id}"><i></i><span>${i.n.split(',')[0]}</span></div>`).join('');
+ DK.chips=['m','s','e'].map(g=>`<button data-dkg="${g}" aria-pressed="false" style="--c:${col(g)}"><i></i>${g==='m'?'Martin':g==='s'?'Seligpreisungen':'Evangelisten &amp; Kirchenlehrer'}</button>`).join('');}
+function dkPh(ph){return ph.replace(/<img id="shImg"[^>]*>/,m=>`<div class="dk" id="dk"><div class="dkr">${m}${DK.svg}${DK.marks}</div><span class="dko" id="dkO">oben: Empore</span></div>`).replace('<figcaption',`<div class="dkc" role="group" aria-label="Im Bild hervorheben">${DK.chips}</div><figcaption`)}
+let dkCue=-2,dkMan=null,dkKey='';
+function syncDeck(){
+  const dk=$('#dk');if(!dk)return;
+  const on=cur===openId&&(au.currentTime>0||!au.paused),t=on?au.currentTime:0;
+  let ci=-1;if(on)DK.cues.forEach((c,k)=>{if(t>=c[0])ci=k});
+  if(ci!==dkCue){if(dkCue!==-2&&on)dkMan=null;dkCue=ci}
+  let f=[],x=[];
+  if(dkMan)f=dkMan[0]==='#'?[dkMan.slice(1)]:DK.items.filter(i=>i.g===dkMan).map(i=>i.id);
+  else if(ci>=0){const c=DK.cues[ci];f=c[1]?c[1].split(' '):[];x=c[2]?c[2].split(' '):[]}
+  const flip=on&&t>=DK.turn,key=f+'|'+x+'|'+flip+'|'+dkMan;if(key===dkKey)return;dkKey=key;
+  const lit=f.length+x.length>0;dk.classList.toggle('lit',lit);dk.classList.toggle('flip',flip);
+  $('#dkO').textContent=flip?'oben: Altar':'oben: Empore';
+  DK.items.forEach(i=>{const a=f.includes(i.id),b=x.includes(i.id),g=document.getElementById('dk-'+i.id),h=document.getElementById('dkh-'+i.id);
+    if(g)g.style.opacity=a?1:b?(i.sh[0]==='o'?.6:.5):0;if(h)h.style.opacity=a?1:b?.72:0});
+  document.querySelectorAll('[data-dkg]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.dkg===dkMan)));
+  if(dk.closest('.ph').classList.contains('dkoff'))return;
+  const cp=$('#shCap'),g0=f.length&&DK.by[f[0]].g;
+  cp.textContent=!lit?byId(openId).views[0].cr:f.length===1?DK.by[f[0]].n:f.every(i=>DK.by[i].g===g0)?DK.gn[g0]:'';
+}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-dkg],[data-dk]');if(!c||!$('#dk'))return;
+  const v=c.dataset.dkg||'#'+c.dataset.dk;dkMan=dkMan===v?null:v;dkKey='';syncDeck()});
 function renderSheet(){
   const s=byId(openId);if(!s)return;const i=ST.indexOf(s),pv=ST[i-1],nx=ST[i+1],a=A[s.id],g=s.go&&nextNum(s),o=s.go&&optNext(s);
   const nm=x=>esc(x.n?x.n+' '+x.t:x.t);
-  const ph=`<figure class="ph">${s.views&&s.views.length>1?`<div class="seg" role="group" aria-label="Ansicht">${s.views.map((v,i)=>`<button class="${i?'':'on'}" data-v="${i}">${esc(v.l)}</button>`).join('')}</div>`:''}<img id="shImg" src="${s.img}" alt="${esc(s.t+(s.views?': '+s.views[0].l:''))}" decoding="async"><figcaption id="shCap">${esc(s.cr)}</figcaption></figure>`;
+  let ph=`<figure class="ph">${s.views&&s.views.length>1?`<div class="seg" role="group" aria-label="Ansicht">${s.views.map((v,i)=>`<button class="${i?'':'on'}" data-v="${i}">${esc(v.l)}</button>`).join('')}</div>`:''}<img id="shImg" src="${s.img}" alt="${esc(s.t+(s.views?': '+s.views[0].l:''))}" decoding="async"><figcaption id="shCap">${esc(s.cr)}</figcaption></figure>`;
+  if(s.id===DK.id)ph=dkPh(ph);
   const pl=a?`<div class="pl"><button class="big" id="pPlay" aria-label="Abspielen">${icon('play')}</button><div class="pm">${s.ch?`<div class="tk" aria-hidden="true">${s.ch.filter(c=>c[0]>0).map(c=>`<i style="left:${(c[0]/(a.dur||1)*100).toFixed(2)}%"></i>`).join('')}</div>`:''}<input type="range" id="pSeek" min="0" max="1000" value="0" aria-label="Position in der Aufnahme"><div class="pt"><span id="pCur">0:00</span><span id="pDur">${fmt(a.dur)}</span></div></div></div>${SUB[s.id]?`<div class="cap${capOn?'':' off'}" id="cap"><p id="capT"></p></div>`:''}<div class="pr"><button class="sm" id="pBack" aria-label="15 Sekunden zurück">−15 s</button><button class="sm" id="pFwd" aria-label="15 Sekunden vor">+15 s</button>${SUB[s.id]?`<button class="sm" id="pSub" aria-pressed="${capOn}">${capOn?'Untertitel aus':'Untertitel an'}</button>`:''}</div>${s.ch?`<div class="chap"><span class="chl">Kapitel</span><div class="chs" role="group" aria-label="Kapitel">${s.ch.map(c=>`<button class="ch" data-seek="${c[0]}" aria-pressed="false"><span>${fmt(c[0])}</span>${esc(c[1])}</button>`).join('')}</div></div>`:''}`:'';
   const go=g?`<div class="go${due===s.id?' due':''}" id="goBox"><span class="gol">So geht’s weiter</span><p>${esc(s.go)}</p>${o?`<button class="btn-sec" data-go="${o.id}">${icon('play')}Station ${o.n}: ${esc(o.t)}${dur(o.id)?' · '+Math.round(dur(o.id)/60)+' Min':''}</button>`:''}<button class="btn-pri" data-go="${g.id}">${g.n?icon('play')+'Station '+g.n+': ':''}${esc(g.t)}</button></div>`:'';
   sheet.innerHTML=`<div class="shtop"><button class="ib" id="shClose" aria-label="Schließen">${icon('x')}</button><span>${s.n?'Station '+s.n+' von '+N:esc(s.sub)}</span></div>${ph}<div class="shb"><h2 id="shTitle"><span class="num${a?' has':''}${s.id==='grab'?' gr':''}">${s.n||glyph(s)}</span>${esc(s.t)}</h2>${pl}<p class="tx">${esc(s.tx)}</p>${s.links?s.links.map(l=>`<a class="btn-pri" href="${l.href}" target="_blank" rel="noopener">${esc(l.l)}</a>`).join(''):''}${s.tx2?`<p class="tx">${esc(s.tx2)}</p>`:''}${go}<nav class="pn">${pv?`<button data-open="${pv.id}">← ${nm(pv)}</button>`:'<span></span>'}${nx?`<button data-open="${nx.id}">${nm(nx)} →</button>`:''}</nav></div>`;
   if(s.views)s.views.slice(1).forEach(v=>{const i=new Image();i.src=v.img});
-  capI=-2;syncPlayer();
+  capI=-2;dkCue=-2;dkMan=null;dkKey='';syncPlayer();syncDeck();
 }
 function syncCap(){
   const el=$('#capT'),L=openId&&SUB[openId];if(!el||!L)return;
@@ -323,7 +364,7 @@ function setMeta(){try{const s=byId(cur);navigator.mediaSession.metadata=new Med
 try{const ms=navigator.mediaSession;ms.setActionHandler('play',()=>au.play());ms.setActionHandler('pause',()=>au.pause());ms.setActionHandler('nexttrack',()=>step(1));ms.setActionHandler('previoustrack',()=>step(-1))}catch(e){}
 
 au.addEventListener('timeupdate',()=>{renderMini();syncPlayer()});
-au.addEventListener('play',()=>{const f=()=>{syncCap();if(!au.paused)requestAnimationFrame(f)};requestAnimationFrame(f)});
+au.addEventListener('play',()=>{const f=()=>{syncCap();syncDeck();if(!au.paused)requestAnimationFrame(f)};requestAnimationFrame(f)});
 ['play','pause','loadedmetadata'].forEach(ev=>au.addEventListener(ev,()=>{if(ev==='loadedmetadata'&&A[cur]&&isFinite(au.duration))A[cur].dur=au.duration;renderAll()}));
 au.addEventListener('ended',()=>{
   const l=withAudio(),i=l.findIndex(s=>s.id===cur);let n=l[i+1];if(n&&n.opt)n=l[i+2]; /* Vertiefung nur auf Wunsch */
@@ -342,7 +383,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.play)return toggle(t.dataset.play);
   if(t.dataset.go){play(t.dataset.go);openSt(t.dataset.go);return}
   if(t.dataset.seek&&openId){seekTo(openId,+t.dataset.seek);return}
-  if('v' in t.dataset){const v=byId(openId).views[+t.dataset.v];const im=$('#shImg');im.src=v.img;im.alt=byId(openId).t+': '+v.l;$('#shCap').textContent=v.cr;t.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t));t.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});return}
+  if('v' in t.dataset){const v=byId(openId).views[+t.dataset.v];const im=$('#shImg');im.src=v.img;im.alt=byId(openId).t+': '+v.l;$('#shCap').textContent=v.cr;t.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t));t.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});if($('#dk')){t.closest('.ph').classList.toggle('dkoff',t.dataset.v!=='0');dkKey='';syncDeck()}return}
   switch(t.id){
     case 'tourBtn':{const f=withAudio()[0];if(f){play(f.id);openSt(f.id)}break}
     case 'shClose':closeSt();break;
